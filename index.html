@@ -111,13 +111,7 @@ main{ position:relative; z-index:2; }
 /* hairline divider */
 .divider{ height:1px; width:100%; background:var(--hair); }
 
-/* small tracked labels */
-.eyebrow{ display:inline-flex; align-items:center; gap:var(--s2);
-  font-family:var(--mono); font-size:var(--fs-xs); line-height:var(--lh-xs);
-  letter-spacing:2px; text-transform:uppercase; color:var(--dim); }
-.eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none; }
-
-.section-head{ max-width:680px; margin-bottom:var(--s16); }
+.section-head{ max-width:680px; margin-bottom:var(--s12); }
 .h2{ font-family:var(--sans); font-weight:600; font-size:var(--fs-3xl); line-height:var(--lh-3xl);
   letter-spacing:-1px; color:var(--ink); margin-top:var(--s5); }
 .lead{ color:var(--dim); font-size:var(--fs-lg); line-height:var(--lh-lg); margin-top:var(--s4); }
@@ -169,14 +163,8 @@ body.menu-open .mobile-menu{ display:flex; }
 .hero-grid{ display:grid; grid-template-columns:1fr 396px; gap:var(--s16); align-items:center; }
 .hero h1{ font-family:var(--sans); font-weight:600; font-size:var(--fs-5xl); line-height:var(--lh-5xl);
   letter-spacing:-2px; color:var(--ink); margin-top:var(--s5); }
-.hero h1 .accent{ color:var(--accent); }
 .hero .sub{ color:var(--dim); font-size:var(--fs-xl); line-height:var(--lh-xl); max-width:520px; margin-top:var(--s6); }
 .hero .cta-row{ display:flex; align-items:center; gap:var(--s3); margin-top:var(--s10); flex-wrap:wrap; }
-.hero .trust{ display:flex; align-items:center; gap:var(--s4); margin-top:var(--s10);
-  color:var(--mut); font-size:var(--fs-sm); flex-wrap:wrap; }
-.hero .trust .item{ display:inline-flex; align-items:center; gap:var(--s2); }
-.hero .trust svg{ width:16px; height:16px; color:var(--dim); }
-.hero .trust .bar{ width:1px; height:14px; background:var(--hair); }
 
 /* ===== departures card (hero product element + section) ===== */
 .card{ border-radius:var(--r3); overflow:hidden; }
@@ -216,36 +204,29 @@ body.menu-open .mobile-menu{ display:flex; }
 .dep-foot a:hover{ color:var(--ink); }
 .dep-foot a svg{ width:15px; height:15px; }
 
-/* ===== features ===== */
-.feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s5); }
-.feature{ border-radius:var(--r2); padding:var(--s8); transition:border-color .25s ease; }
-.feature:hover{ border-color:var(--hair-2); }
-.feature .ico{ width:44px; height:44px; border-radius:var(--r1); border:1px solid var(--hair);
-  background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--accent); }
-.feature .ico svg{ width:22px; height:22px; }
-.feature h3{ font-size:var(--fs-lg); font-weight:600; letter-spacing:0; color:var(--ink); margin-top:var(--s5); }
-.feature p{ color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); margin-top:var(--s3); }
+/* ===== capability board ===== */
+.caps{ overflow:hidden; }
+.cap{ display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:var(--s5); align-items:center;
+  padding:var(--s6); border-bottom:1px solid var(--hair); transition:background .15s; }
+.cap:last-child{ border-bottom:none; }
+.cap:hover{ background:var(--surface); }
+.cap-tag{ font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:2px; color:var(--mut); }
+.cap-body{ min-width:0; }
+.cap-t{ display:block; color:var(--ink); font-weight:600; font-size:var(--fs-lg); }
+.cap-d{ display:block; color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); margin-top:var(--s2); }
 
-/* ===== fares band ===== */
-.fares-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s5); }
-.fare{ border-radius:var(--r2); padding:var(--s8); display:flex; flex-direction:column;
-  position:relative; transition:border-color .25s ease; }
-.fare:hover{ border-color:var(--hair-2); }
-.fare.featured{ border-color:rgba(192,56,74,.45);
-  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 0 0 1px rgba(192,56,74,.2), 0 28px 60px -30px rgba(192,56,74,.4); }
-.fare .tier{ font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:2px; text-transform:uppercase; color:var(--dim); }
-.fare .tag{ position:absolute; top:var(--s6); right:var(--s6); height:24px; padding:0 var(--s3);
-  display:inline-flex; align-items:center; border-radius:var(--r-pill); background:var(--accent-soft);
-  color:var(--accent); font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:1px; }
-.fare .price{ display:flex; align-items:baseline; gap:6px; margin-top:var(--s5); }
-.fare .price .amt{ font-family:var(--sans); font-weight:600; font-size:var(--fs-4xl); line-height:var(--lh-4xl);
-  letter-spacing:-2px; color:var(--ink); font-variant-numeric:tabular-nums; }
-.fare .price .per{ color:var(--mut); font-size:var(--fs-sm); }
-.fare .desc{ color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); margin-top:var(--s3); }
-.fare ul{ list-style:none; display:flex; flex-direction:column; gap:var(--s3); margin:var(--s6) 0 var(--s8); }
-.fare li{ display:flex; align-items:flex-start; gap:var(--s3); color:var(--ink); font-size:var(--fs-md); }
-.fare li svg{ width:18px; height:18px; flex:none; color:var(--accent); margin-top:3px; }
-.fare .btn{ margin-top:auto; justify-content:center; }
+/* ===== fare table ===== */
+.fare-table{ overflow:hidden; }
+.fare-row{ display:grid; grid-template-columns:200px minmax(0,1fr) 110px 128px; gap:var(--s5); align-items:center;
+  padding:var(--s6); border-bottom:1px solid var(--hair); transition:background .15s; }
+.fare-row:last-child{ border-bottom:none; }
+.fare-row:hover{ background:var(--surface); }
+.fare-class{ color:var(--ink); font-weight:600; font-size:var(--fs-lg); }
+.fare-for{ color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); min-width:0; }
+.fare-amt{ font-weight:600; font-size:var(--fs-2xl); color:var(--ink); text-align:right;
+  font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+.fare-amt small{ font-family:var(--mono); font-size:var(--fs-xs); font-weight:400; color:var(--mut); letter-spacing:0; margin-left:2px; }
+.fare-cta{ justify-content:center; }
 
 /* ===== app band ===== */
 .app{ border-radius:var(--r3); overflow:hidden;
@@ -280,14 +261,12 @@ body.menu-open .mobile-menu{ display:flex; }
 .foot-bottom .links a:hover{ color:var(--ink); }
 
 /* ===== liquid glass surfaces ===== */
-.card, .feature, .fare, .app, .store, .qr{
+.card, .app, .store, .qr{
   position:relative;
   background:rgba(11,12,17,.66);
   border:1px solid #1b1d24;
   box-shadow:0 18px 44px -22px rgba(0,0,0,.55); }
-.feature:hover, .fare:hover, .store:hover{ border-color:rgba(255,255,255,.24); }
-.fare.featured{ border-color:rgba(192,56,74,.45);
-  box-shadow:0 0 0 1px rgba(192,56,74,.25), 0 18px 44px -22px rgba(0,0,0,.55); }
+.store:hover{ border-color:rgba(255,255,255,.24); }
 
 /* reveal */
 .reveal{ opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease; }
@@ -306,8 +285,15 @@ body.menu-open .mobile-menu{ display:flex; }
   .nav{ display:none; } .header .actions{ display:none; } .menu-btn{ display:flex; }
   .section{ padding:var(--s16) 0; }
   .hero{ padding:var(--s16) 0 var(--s14); }
-  .feature-grid{ grid-template-columns:1fr; }
-  .fares-grid{ grid-template-columns:1fr; }
+  .cap{ grid-template-columns:auto 1fr; gap:var(--s3) var(--s4); }
+  .cap-tag{ grid-row:1; grid-column:1; }
+  .cap-body{ grid-row:1; grid-column:2; }
+  .cap .pill{ grid-row:2; grid-column:1 / -1; justify-self:start; }
+  .fare-row{ grid-template-columns:1fr auto; gap:var(--s3) var(--s4); }
+  .fare-class{ grid-column:1; grid-row:1; }
+  .fare-amt{ grid-column:2; grid-row:1; }
+  .fare-for{ grid-column:1 / -1; grid-row:2; }
+  .fare-cta{ grid-column:1 / -1; grid-row:3; justify-self:stretch; }
   .foot-top{ grid-template-columns:1fr; gap:var(--s10); }
   .foot-cols{ grid-template-columns:repeat(2,1fr); }
   .app{ padding:var(--s10); }
@@ -376,28 +362,11 @@ body.menu-open .mobile-menu{ display:flex; }
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow"><span class="dot"></span> Live rail, made calm</span>
-        <h1>Catch every train, <span class="accent">stress-free.</span></h1>
-        <p class="sub">Linea tracks live departures and books your seat in seconds. No clutter, no booking fees, just the next train.</p>
+        <h1>Always know your next train.</h1>
+        <p class="sub">Live times the second they change, alerts before the board flips, and a seat booked in three taps, without the clutter or the booking fees.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#fares">
-            Start a journey
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#departures">See live board</a>
-        </div>
-        <div class="trust">
-          <span class="item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-            No booking fees
-          </span>
-          <span class="bar" aria-hidden="true"></span>
-          <span class="item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Real-time data
-          </span>
-          <span class="bar" aria-hidden="true"></span>
-          <span class="item">2,500+ stations</span>
+          <a class="btn btn-primary" href="#fares">Start a journey</a>
+          <a class="btn btn-ghost" href="#departures">See the live board</a>
         </div>
       </div>
 
@@ -422,29 +391,36 @@ body.menu-open .mobile-menu{ display:flex; }
   </div>
 </section>
 
-<!-- features -->
+<!-- what it does, read like a board -->
 <section class="section" id="features">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow"><span class="dot"></span> Why Linea</span>
-      <h2 class="h2">Everything you need, nothing you don't.</h2>
-      <p class="lead">A quiet interface built for the platform, not the office. Glance, decide, board.</p>
+      <h2 class="h2">Built to glance at, not study.</h2>
     </div>
-    <div class="feature-grid">
-      <div class="feature reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9"/><path d="M12 12l4-2"/><circle cx="12" cy="12" r="1.5"/><path d="M5 19h14"/></svg></span>
-        <h3>Live to the second</h3>
-        <p>Departures, delays, and platform changes stream straight from the network the moment they happen.</p>
+    <div class="caps card reveal">
+      <div class="cap">
+        <span class="cap-tag">LIVE</span>
+        <span class="cap-body">
+          <span class="cap-t">Live to the second</span>
+          <span class="cap-d">Departures, delays and platform changes, straight off the network the moment they happen.</span>
+        </span>
+        <span class="pill ok">streaming</span>
       </div>
-      <div class="feature reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
-        <h3>Book in three taps</h3>
-        <p>One clean fare, your seat reserved, ticket in your wallet. No upsells, no fees, no surprises.</p>
+      <div class="cap">
+        <span class="cap-tag">BOOK</span>
+        <span class="cap-body">
+          <span class="cap-t">A seat in three taps</span>
+          <span class="cap-d">One clean fare, reserved, ticket in your wallet. No upsells, no booking fees.</span>
+        </span>
+        <span class="pill soon">no fees</span>
       </div>
-      <div class="feature reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6l-1.5-1.5M18 6l1.5-1.5M6 18l-1.5 1.5M18 18l1.5 1.5"/><circle cx="12" cy="12" r="4"/></svg></span>
-        <h3>Disruption alerts</h3>
-        <p>If your line changes, you'll know before the platform does. Quiet by default, loud when it matters.</p>
+      <div class="cap">
+        <span class="cap-tag">ALERT</span>
+        <span class="cap-body">
+          <span class="cap-t">Disruption, before the platform</span>
+          <span class="cap-d">If your line changes you'll know first, and it stays silent until that actually happens.</span>
+        </span>
+        <span class="pill late">watching</span>
       </div>
     </div>
   </div>
@@ -456,9 +432,8 @@ body.menu-open .mobile-menu{ display:flex; }
 <section class="section" id="departures">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow"><span class="dot"></span> Live board</span>
-      <h2 class="h2">Departures from Central.</h2>
-      <p class="lead">A full board, the way it should read. Times in tabular figures, status as a quiet pill.</p>
+      <h2 class="h2">The board, in full.</h2>
+      <p class="lead">Every departure from Central: tabular times, platforms, and status read in a glance.</p>
     </div>
     <div class="card reveal">
       <div class="dep-top">
@@ -483,44 +458,26 @@ body.menu-open .mobile-menu{ display:flex; }
 <section class="section" id="fares">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow"><span class="dot"></span> Fares</span>
-      <h2 class="h2">Honest pricing. No fees, ever.</h2>
-      <p class="lead">Pay for travel, not for the booking. Pick the plan that fits how you ride.</p>
+      <h2 class="h2">You pay for travel, never for booking.</h2>
     </div>
-    <div class="fares-grid">
-      <div class="fare reveal">
-        <span class="tier">Pay as you go</span>
-        <div class="price"><span class="amt">£0</span><span class="per">/month</span></div>
-        <p class="desc">Live times and one-off tickets. The whole network, no commitment.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Live departures everywhere</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Single &amp; return tickets</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Mobile tickets in your wallet</li>
-        </ul>
-        <a class="btn btn-ghost" href="#">Start free</a>
+    <div class="fare-table card reveal">
+      <div class="fare-row">
+        <span class="fare-class">Pay as you go</span>
+        <span class="fare-for">Live times and one-off tickets across the whole network. No commitment.</span>
+        <span class="fare-amt">£0</span>
+        <a class="btn btn-ghost btn-sm fare-cta" href="#">Use free</a>
       </div>
-      <div class="fare featured reveal">
-        <span class="tag">Popular</span>
-        <span class="tier">Commuter</span>
-        <div class="price"><span class="amt">£9</span><span class="per">/month</span></div>
-        <p class="desc">For the daily ride. Smart alerts, saved routes, and a tap to rebook.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Everything in Pay as you go</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Disruption alerts on saved lines</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> One-tap rebook &amp; delay repay</li>
-        </ul>
-        <a class="btn btn-primary" href="#">Choose Commuter</a>
+      <div class="fare-row">
+        <span class="fare-class">Commuter</span>
+        <span class="fare-for">Saved routes, disruption alerts, one-tap rebook and delay repay.</span>
+        <span class="fare-amt">£9<small>/mo</small></span>
+        <a class="btn btn-primary btn-sm fare-cta" href="#">Choose</a>
       </div>
-      <div class="fare reveal">
-        <span class="tier">Team</span>
-        <div class="price"><span class="amt">£24</span><span class="per">/month</span></div>
-        <p class="desc">Shared travel for small teams. One invoice, every journey accounted for.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Everything in Commuter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Up to 10 travellers</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Consolidated billing &amp; expenses</li>
-        </ul>
-        <a class="btn btn-ghost" href="#">Talk to us</a>
+      <div class="fare-row">
+        <span class="fare-class">Team</span>
+        <span class="fare-for">Up to 10 travellers on one invoice, every journey accounted for.</span>
+        <span class="fare-amt">£24<small>/mo</small></span>
+        <a class="btn btn-ghost btn-sm fare-cta" href="#">Talk to us</a>
       </div>
     </div>
   </div>
@@ -531,9 +488,8 @@ body.menu-open .mobile-menu{ display:flex; }
   <div class="wrap">
     <div class="app reveal">
       <div class="copy">
-        <span class="eyebrow"><span class="dot"></span> On the move</span>
-        <h2>Your whole journey, in your pocket.</h2>
-        <p>Live board, tickets, and alerts on iOS and Android. Built to glance at, even at a run.</p>
+        <h2>Carry the board with you.</h2>
+        <p>Live times, tickets and alerts on iOS and Android, built to read at a run.</p>
         <div class="stores">
           <a class="store" href="#" aria-label="Download on the App Store">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.5-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.4 2 1-.04 1.3-.6 2.5-.6s1.5.6 2.6.6c1.1 0 1.7-1 2.4-2 .7-1.1 1-2.2 1-2.3 0-.04-1.9-.7-2-2.8zM14.6 6.3c.5-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.04 1.8-.4 2.3-1.1z"/></svg>
