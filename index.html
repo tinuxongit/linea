@@ -636,9 +636,9 @@ body.menu-open .mobile-menu{ display:flex; }
       var a = Math.exp(-Math.pow((u-0.05)/0.06,2))*0.60;
       var b = Math.exp(-Math.pow((u-0.15)/0.09,2))*0.80;
       var c = Math.exp(-Math.pow((u-0.29)/0.11,2))*0.64;
-      // right: two modest mountains
-      var e = Math.exp(-Math.pow((u-0.66)/0.10,2))*0.74;
-      var f = Math.exp(-Math.pow((u-0.85)/0.10,2))*0.80;
+      // right: one sharper peak, one low broad swell — deliberately different
+      var e = Math.exp(-Math.pow((u-0.62)/0.075,2))*0.86;
+      var f = Math.exp(-Math.pow((u-0.86)/0.135,2))*0.54;
       return Math.max(a,b,c,e,f);
     }
     function hash(x,y){ var n = Math.sin(x*127.1 + y*311.7)*43758.5453; return n - Math.floor(n); }
