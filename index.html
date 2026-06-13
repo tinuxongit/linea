@@ -622,7 +622,7 @@ body.menu-open .mobile-menu{ display:flex; }
     });
   });
 
-  /* ---------- dithered ascii scene: night sky, moon, stars, hills, train ----------
+  /* ---------- dithered ascii scene: night sky, moon, stars, hills & mountains ----------
      PRESERVED from the original, recolored to the cool neutral/blue-grey palette.
      Static draw on load + resize; reduced-motion still draws (no animation). ------ */
   (function(){
@@ -632,38 +632,26 @@ body.menu-open .mobile-menu{ display:flex; }
     var cell = 9, fontPx = 8, cols = 0, rows = 0, w = 0, h = 0, dpr = 1;
 
     function ridge(u){
-      var a = Math.exp(-Math.pow((u-0.05)/0.06,2))*0.74;
-      var b = Math.exp(-Math.pow((u-0.14)/0.085,2));
-      var c = Math.exp(-Math.pow((u-0.26)/0.10,2))*0.82;
-      var d = Math.exp(-Math.pow((u-0.37)/0.075,2))*0.58;
-      return Math.max(a,b,c,d);
+      // left: low rolling hills
+      var a = Math.exp(-Math.pow((u-0.05)/0.06,2))*0.60;
+      var b = Math.exp(-Math.pow((u-0.15)/0.09,2))*0.80;
+      var c = Math.exp(-Math.pow((u-0.29)/0.11,2))*0.64;
+      // right: a taller mountain ridge
+      var e = Math.exp(-Math.pow((u-0.62)/0.11,2))*0.86;
+      var f = Math.exp(-Math.pow((u-0.78)/0.09,2))*1.05;
+      var g = Math.exp(-Math.pow((u-0.92)/0.09,2))*0.88;
+      return Math.max(a,b,c,e,f,g);
     }
     function hash(x,y){ var n = Math.sin(x*127.1 + y*311.7)*43758.5453; return n - Math.floor(n); }
 
     function dens(u,v){
       var d = 0.04 + v*0.06;                       // sky, a touch brighter toward the horizon
-      // hills on the left
-      if(u < 0.47){
-        var mTop = 0.70 - 0.23*ridge(u);
-        if(v > mTop){
-          d = Math.max(d, 0.30 + Math.min((v-mTop)*0.7, 0.15));
-          if(v < mTop + 0.012) d = Math.max(d, 0.44);   // ridgeline catches the light
-        }
+      // rolling hills on the left, taller mountains on the right — full width
+      var mTop = 0.70 - 0.30*ridge(u);
+      if(v > mTop){
+        d = Math.max(d, 0.30 + Math.min((v-mTop)*0.7, 0.15));
+        if(v < mTop + 0.012) d = Math.max(d, 0.44);   // ridgeline catches the light
       }
-      // the train along the horizon
-      var bodyTop = 0.85, bodyBot = 0.915;
-      if(u > 0.24 && u < 1.0){
-        var top = (u > 0.9) ? 0.832 : bodyTop;          // taller locomotive at the head
-        if(v > top && v < bodyBot){
-          d = Math.max(d, 0.56);
-          if(v < top + 0.024 && (((u-0.27)*150) % 4) < 2.2) d = 0.36;   // windows
-        }
-        if(v > top - 0.008 && v <= top) d = Math.max(d, 0.7);            // roofline
-        if(v >= bodyBot && v < bodyBot + 0.016 && (((u-0.27)*120) % 3) < 0.7) d = Math.max(d, 0.62); // wheels
-      }
-      // track + foreground ground
-      if(v > 0.915 && v < 0.93) d = Math.max(d, 0.46);
-      if(v >= 0.93) d = Math.max(d, 0.24 + 0.08*(Math.sin(u*210)*0.5+0.5));
       // dither grain
       d += (Math.sin(u*91.7 + v*57.3)*0.5+0.5)*0.05;
       return d > 1 ? 1 : d;
