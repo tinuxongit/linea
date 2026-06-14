@@ -160,7 +160,6 @@ body.menu-open .mobile-menu{ display:flex; }
 
 /* ===== hero ===== */
 .hero{ padding:var(--s14) 0 var(--s14); }
-#features{ padding-top:var(--s10); }
 .hero-grid{ display:grid; grid-template-columns:1fr 396px; gap:var(--s16); align-items:center; }
 .hero h1{ font-family:var(--sans); font-weight:600; font-size:var(--fs-5xl); line-height:var(--lh-5xl);
   letter-spacing:-2px; color:var(--ink); margin-top:var(--s5); }
@@ -204,16 +203,6 @@ body.menu-open .mobile-menu{ display:flex; }
 .dep-foot a{ color:var(--dim); font-size:var(--fs-sm); display:inline-flex; align-items:center; gap:6px; }
 .dep-foot a:hover{ color:var(--ink); }
 .dep-foot a svg{ width:15px; height:15px; }
-
-/* ===== capability board ===== */
-.caps{ overflow:hidden; }
-.cap{ display:grid; grid-template-columns:64px max-content minmax(0,1fr); gap:var(--s6); align-items:baseline;
-  padding:var(--s5) var(--s6); border-bottom:1px solid var(--hair); transition:background .15s; }
-.cap:last-child{ border-bottom:none; }
-.cap:hover{ background:var(--surface); }
-.cap-tag{ font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:2px; color:var(--mut); }
-.cap-t{ color:var(--ink); font-weight:600; font-size:var(--fs-lg); white-space:nowrap; }
-.cap-d{ color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); min-width:0; }
 
 /* ===== fare table ===== */
 .fare-table{ overflow:hidden; }
@@ -288,10 +277,6 @@ body.menu-open .mobile-menu{ display:flex; }
   .nav{ display:none; } .header .actions{ display:none; } .menu-btn{ display:flex; }
   .section{ padding:var(--s16) 0; }
   .hero{ padding:var(--s16) 0 var(--s14); }
-  .cap{ grid-template-columns:auto minmax(0,1fr); gap:var(--s2) var(--s4); align-items:baseline; }
-  .cap-tag{ grid-column:1; grid-row:1; }
-  .cap-t{ grid-column:2; grid-row:1; white-space:normal; }
-  .cap-d{ grid-column:2; grid-row:2; }
   .fare-row{ grid-template-columns:1fr auto; gap:var(--s3) var(--s4); }
   .fare-class{ grid-column:1; grid-row:1; }
   .fare-amt{ grid-column:2; grid-row:1; }
@@ -335,7 +320,6 @@ body.menu-open .mobile-menu{ display:flex; }
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#departures">Live times</a>
-        <a href="#features">Features</a>
         <a href="#fares">Fares</a>
         <a href="#app">App</a>
       </nav>
@@ -350,7 +334,6 @@ body.menu-open .mobile-menu{ display:flex; }
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#departures">Live times</a>
-    <a href="#features">Features</a>
     <a href="#fares">Fares</a>
     <a href="#app">App</a>
     <a class="btn btn-primary" href="#fares">Get started</a>
@@ -391,31 +374,6 @@ body.menu-open .mobile-menu{ display:flex; }
     </div>
   </div>
 </section>
-
-<!-- what it does, read like a board -->
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="caps card reveal">
-      <div class="cap">
-        <span class="cap-tag">LIVE</span>
-        <span class="cap-t">Live to the second</span>
-        <span class="cap-d">Departures, delays and platform changes, straight off the network the moment they happen.</span>
-      </div>
-      <div class="cap">
-        <span class="cap-tag">BOOK</span>
-        <span class="cap-t">A seat in three taps</span>
-        <span class="cap-d">One clean fare, reserved, ticket in your wallet. No upsells, no booking fees.</span>
-      </div>
-      <div class="cap">
-        <span class="cap-tag">ALERT</span>
-        <span class="cap-t">Disruption, before the platform</span>
-        <span class="cap-d">If your line changes you'll know first, and it stays silent until that actually happens.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap"><div class="divider"></div></div>
 
 <!-- live departures section -->
 <section class="section" id="departures">
@@ -518,7 +476,6 @@ body.menu-open .mobile-menu{ display:flex; }
       </div>
       <nav class="foot-links" aria-label="Footer">
         <a href="#departures">Live times</a>
-        <a href="#features">Features</a>
         <a href="#fares">Fares</a>
         <a href="#app">App</a>
         <a href="#">Accessibility</a>
