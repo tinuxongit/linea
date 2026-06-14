@@ -160,15 +160,15 @@ body.menu-open .mobile-menu{ display:flex; }
 
 /* ===== hero ===== */
 .hero{ padding:var(--s24) 0 var(--s20); }
-.hero-grid{ display:grid; grid-template-columns:1fr 396px; gap:var(--s16); align-items:center; }
+.hero-copy{ max-width:720px; }
+.hero-board{ width:100%; max-width:720px; margin-top:var(--s14); }
 .hero h1{ font-family:var(--sans); font-weight:600; font-size:var(--fs-5xl); line-height:var(--lh-5xl);
   letter-spacing:-2px; color:var(--ink); margin-top:var(--s5); }
-.hero .sub{ color:var(--dim); font-size:var(--fs-xl); line-height:var(--lh-xl); max-width:520px; margin-top:var(--s6); }
+.hero .sub{ color:var(--dim); font-size:var(--fs-xl); line-height:var(--lh-xl); max-width:600px; margin-top:var(--s6); }
 .hero .cta-row{ display:flex; align-items:center; gap:var(--s3); margin-top:var(--s10); flex-wrap:wrap; }
 
-/* ===== departures card (hero product element + section) ===== */
+/* ===== departures board ===== */
 .card{ border-radius:var(--r3); overflow:hidden; }
-.hero .card{ background:linear-gradient(90deg, rgba(11,12,17,.46) 0%, rgba(11,12,17,.6) 36%, rgba(10,11,16,.88) 94%); }
 .dep-top{ display:flex; align-items:center; gap:var(--s3); padding:var(--s4) var(--s5);
   border-bottom:1px solid var(--hair); }
 .dep-top .station{ display:flex; align-items:center; gap:var(--s2); color:var(--ink); font-weight:500; font-size:var(--fs-md); }
@@ -206,7 +206,7 @@ body.menu-open .mobile-menu{ display:flex; }
 
 /* ===== capability board ===== */
 .caps{ overflow:hidden; }
-.cap{ display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:var(--s5); align-items:center;
+.cap{ display:grid; grid-template-columns:72px minmax(0,1fr); gap:var(--s5); align-items:center;
   padding:var(--s6); border-bottom:1px solid var(--hair); transition:background .15s; }
 .cap:last-child{ border-bottom:none; }
 .cap:hover{ background:var(--surface); }
@@ -251,14 +251,13 @@ body.menu-open .mobile-menu{ display:flex; }
 
 /* ===== footer ===== */
 .footer{ position:relative; z-index:2; border-top:1px solid var(--hair); padding:var(--s16) 0 var(--s10); margin-top:var(--s12); }
-.foot-top{ display:grid; grid-template-columns:300px 1fr; gap:var(--s16); padding-bottom:var(--s12); }
+.foot-main{ display:flex; align-items:flex-start; justify-content:space-between; gap:var(--s10);
+  flex-wrap:wrap; padding-bottom:var(--s10); }
 .foot-id .brand{ margin-bottom:var(--s4); }
-.foot-id p{ color:var(--mut); font-size:var(--fs-sm); line-height:20px; max-width:260px; }
-.foot-cols{ display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s8); }
-.foot-cols h4{ color:var(--dim); font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:2px;
-  text-transform:uppercase; margin-bottom:var(--s4); }
-.foot-cols a{ display:block; color:var(--dim); font-size:var(--fs-md); padding:var(--s2) 0; transition:color .14s; }
-.foot-cols a:hover{ color:var(--ink); }
+.foot-id p{ color:var(--mut); font-size:var(--fs-sm); line-height:20px; max-width:300px; }
+.foot-links{ display:flex; gap:var(--s6); flex-wrap:wrap; align-items:center; padding-top:var(--s2); }
+.foot-links a{ color:var(--dim); font-size:var(--fs-md); transition:color .14s; }
+.foot-links a:hover{ color:var(--ink); }
 .foot-bottom{ display:flex; align-items:center; justify-content:space-between; gap:var(--s4); flex-wrap:wrap;
   padding-top:var(--s8); border-top:1px solid var(--hair); color:var(--mut); font-size:var(--fs-sm); }
 .foot-bottom .links{ display:flex; gap:var(--s5); flex-wrap:wrap; }
@@ -279,8 +278,6 @@ body.menu-open .mobile-menu{ display:flex; }
 /* ===== responsive (integer px sizes per breakpoint) ===== */
 @media (max-width:1024px){
   :root{ --fs-5xl:48px; --lh-5xl:52px; --fs-4xl:40px; --lh-4xl:48px; --fs-3xl:30px; --lh-3xl:38px; }
-  .hero-grid{ grid-template-columns:1fr; gap:var(--s12); }
-  .hero .sub{ max-width:600px; }
   .app{ grid-template-columns:1fr; gap:var(--s8); }
   .app .qr{ display:none; }
 }
@@ -289,23 +286,17 @@ body.menu-open .mobile-menu{ display:flex; }
   .nav{ display:none; } .header .actions{ display:none; } .menu-btn{ display:flex; }
   .section{ padding:var(--s16) 0; }
   .hero{ padding:var(--s16) 0 var(--s14); }
-  .cap{ grid-template-columns:auto 1fr; gap:var(--s3) var(--s4); }
-  .cap-tag{ grid-row:1; grid-column:1; }
-  .cap-body{ grid-row:1; grid-column:2; }
-  .cap .pill{ grid-row:2; grid-column:1 / -1; justify-self:start; }
+  .cap{ grid-template-columns:auto minmax(0,1fr); gap:var(--s3) var(--s4); }
   .fare-row{ grid-template-columns:1fr auto; gap:var(--s3) var(--s4); }
   .fare-class{ grid-column:1; grid-row:1; }
   .fare-amt{ grid-column:2; grid-row:1; }
   .fare-for{ grid-column:1 / -1; grid-row:2; }
   .fare-cta{ grid-column:1 / -1; grid-row:3; justify-self:stretch; }
-  .foot-top{ grid-template-columns:1fr; gap:var(--s10); }
-  .foot-cols{ grid-template-columns:repeat(2,1fr); }
+  .foot-main{ flex-direction:column; gap:var(--s8); }
   .app{ padding:var(--s10); }
 }
 @media (max-width:480px){
   :root{ --fs-5xl:34px; --lh-5xl:40px; }
-  .hero-grid{ gap:var(--s10); }
-  .foot-cols{ grid-template-columns:1fr; }
   .foot-bottom{ flex-direction:column; align-items:flex-start; }
 }
 @media (prefers-reduced-motion:reduce){
@@ -337,7 +328,7 @@ body.menu-open .mobile-menu{ display:flex; }
         <span class="name">Linea</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#departures">Live times</a>
+        <a href="#board-live">Live times</a>
         <a href="#features">Features</a>
         <a href="#fares">Fares</a>
         <a href="#app">App</a>
@@ -352,7 +343,7 @@ body.menu-open .mobile-menu{ display:flex; }
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#departures">Live times</a>
+    <a href="#board-live">Live times</a>
     <a href="#features">Features</a>
     <a href="#fares">Fares</a>
     <a href="#app">App</a>
@@ -364,32 +355,28 @@ body.menu-open .mobile-menu{ display:flex; }
 <!-- hero -->
 <section class="hero">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h1>Always know your next train.</h1>
-        <p class="sub">Live times the second they change, alerts before the board flips, and a seat booked in three taps, without the clutter or the booking fees.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#fares">Start a journey</a>
-          <a class="btn btn-ghost" href="#departures">See the live board</a>
-        </div>
+    <div class="hero-copy">
+      <h1>Always know your next train.</h1>
+      <p class="sub">Live times the second they change, alerts before the board flips, and a seat booked in three taps, without the clutter or the booking fees.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#fares">Start a journey</a>
+        <a class="btn btn-ghost" href="#features">How it works</a>
       </div>
+    </div>
 
-      <!-- product element: live departures card -->
-      <div class="card reveal" aria-label="Live departures from Central">
-        <div class="dep-top">
-          <span class="station">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            Central
-          </span>
-          <span class="live"><span class="pulse" aria-hidden="true"></span> Live</span>
-        </div>
-        <div id="board"></div>
-        <div class="dep-foot">
-          <span class="meta">Updated <span id="asof">--:--</span></span>
-          <a href="#departures">All departures
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
+    <!-- the live board, front and centre -->
+    <div class="card reveal hero-board" id="board-live" aria-label="Live departures from Central">
+      <div class="dep-top">
+        <span class="station">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Central Station
+        </span>
+        <span class="live"><span class="pulse" aria-hidden="true"></span> Live</span>
+      </div>
+      <div id="board-full"></div>
+      <div class="dep-foot">
+        <span class="meta">Source: National rail feed</span>
+        <span class="meta">Updated <span id="asof">--:--</span></span>
       </div>
     </div>
   </div>
@@ -408,7 +395,6 @@ body.menu-open .mobile-menu{ display:flex; }
           <span class="cap-t">Live to the second</span>
           <span class="cap-d">Departures, delays and platform changes, straight off the network the moment they happen.</span>
         </span>
-        <span class="pill ok">streaming</span>
       </div>
       <div class="cap">
         <span class="cap-tag">BOOK</span>
@@ -416,7 +402,6 @@ body.menu-open .mobile-menu{ display:flex; }
           <span class="cap-t">A seat in three taps</span>
           <span class="cap-d">One clean fare, reserved, ticket in your wallet. No upsells, no booking fees.</span>
         </span>
-        <span class="pill soon">no fees</span>
       </div>
       <div class="cap">
         <span class="cap-tag">ALERT</span>
@@ -424,33 +409,6 @@ body.menu-open .mobile-menu{ display:flex; }
           <span class="cap-t">Disruption, before the platform</span>
           <span class="cap-d">If your line changes you'll know first, and it stays silent until that actually happens.</span>
         </span>
-        <span class="pill late">watching</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap"><div class="divider"></div></div>
-
-<!-- live departures section -->
-<section class="section" id="departures">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2">The board, in full.</h2>
-      <p class="lead">Every departure from Central: tabular times, platforms, and status read in a glance.</p>
-    </div>
-    <div class="card reveal">
-      <div class="dep-top">
-        <span class="station">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          Central Station
-        </span>
-        <span class="live"><span class="pulse" aria-hidden="true"></span> Live</span>
-      </div>
-      <div id="board-full"></div>
-      <div class="dep-foot">
-        <span class="meta">Source: National rail feed</span>
-        <span class="meta">Updated <span id="asof2">--:--</span></span>
       </div>
     </div>
   </div>
@@ -516,7 +474,7 @@ body.menu-open .mobile-menu{ display:flex; }
 <!-- footer -->
 <footer class="footer">
   <div class="wrap">
-    <div class="foot-top">
+    <div class="foot-main">
       <div class="foot-id">
         <a class="brand" href="#" aria-label="Linea home">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -529,19 +487,20 @@ body.menu-open .mobile-menu{ display:flex; }
           </svg>
           <span class="name">Linea</span>
         </a>
-        <p>The calm way to ride the rails. Live times and clean tickets across 2,500+ stations.</p>
+        <p>Live train times and clean tickets, on one quiet board.</p>
       </div>
-      <div class="foot-cols">
-        <div><h4>Product</h4><a href="#departures">Live times</a><a href="#features">Features</a><a href="#fares">Fares</a><a href="#app">Mobile app</a></div>
-        <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Blog</a></div>
-        <div><h4>Support</h4><a href="#">Help centre</a><a href="#">Contact</a><a href="#">Accessibility</a><a href="#">Status</a></div>
-        <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Refunds</a></div>
-      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#board-live">Live times</a>
+        <a href="#features">Features</a>
+        <a href="#fares">Fares</a>
+        <a href="#app">App</a>
+        <a href="#">Accessibility</a>
+      </nav>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Linea. All rights reserved.</span>
+      <span>© 2026 Linea</span>
       <div class="links">
-        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a>
+        <a href="#">Privacy</a><a href="#">Terms</a>
       </div>
     </div>
   </div>
@@ -734,7 +693,6 @@ body.menu-open .mobile-menu{ display:flex; }
         el.appendChild(row);
       });
     }
-    render('board', 4);
     render('board-full', 6);
   })();
 
