@@ -20,7 +20,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
 <style>
 :root{
@@ -61,7 +61,7 @@
   --ok:  #7FB8A0;
   --warn:#C9A86B;
 
-  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sans:'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   --maxw:1120px;
@@ -143,7 +143,7 @@ main{ position:relative; z-index:2; }
 .brand .mark{ width:36px; height:36px; flex:none; }
 .wordmark{ display:flex; flex-direction:column; line-height:1; }
 .brand .name{ font-family:var(--sans); font-weight:700; font-size:var(--fs-lg); letter-spacing:-0.2px; color:var(--ink); }
-.brand .org{ font-family:var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--mut); margin-top:4px; }
+.brand .org{ font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--mut); margin-top:4px; }
 .nav{ margin-left:auto; display:flex; align-items:center; gap:var(--s2); }
 .nav a{ padding:var(--s2) var(--s3); font-size:var(--fs-md); color:var(--dim); border-radius:var(--r1);
   transition:color .14s, background .14s; }
@@ -176,7 +176,7 @@ body.menu-open .mobile-menu{ display:flex; }
 .dep-top .station{ display:flex; align-items:center; gap:var(--s2); color:var(--ink); font-weight:500; font-size:var(--fs-md); }
 .dep-top .station svg{ width:18px; height:18px; color:var(--dim); }
 .dep-top .live{ display:inline-flex; align-items:center; gap:6px; margin-left:auto;
-  font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:1px; text-transform:uppercase; color:var(--dim); }
+  font-family:var(--sans); font-weight:600; font-size:var(--fs-xs); letter-spacing:1px; text-transform:uppercase; color:var(--dim); }
 .dep-top .live .pulse{ width:7px; height:7px; border-radius:50%; background:var(--accent);
   box-shadow:0 0 0 0 rgba(192,56,74,.5); animation:pulse 2s ease-out infinite; }
 @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(192,56,74,.5);} 70%{ box-shadow:0 0 0 6px rgba(192,56,74,0);} 100%{ box-shadow:0 0 0 0 rgba(192,56,74,0);} }
@@ -194,14 +194,14 @@ body.menu-open .mobile-menu{ display:flex; }
 .dep-row .plat{ color:var(--dim); font-size:var(--fs-xs); }
 
 .pill{ display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 var(--s3);
-  border-radius:var(--r-pill); font-size:var(--fs-xs); font-weight:500; font-family:var(--mono);
+  border-radius:var(--r-pill); font-size:var(--fs-xs); font-weight:600; font-family:var(--sans);
   letter-spacing:0; white-space:nowrap; }
 .pill::before{ content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex:none; }
 .pill.ok{ color:var(--ok); background:rgba(127,184,160,.12); }
 .pill.soon{ color:var(--accent); background:var(--accent-soft); }
 .pill.late{ color:var(--warn); background:rgba(201,168,107,.13); }
 .dep-foot{ padding:var(--s4) var(--s5); display:flex; align-items:center; justify-content:space-between; gap:var(--s3); }
-.dep-foot .meta{ color:var(--mut); font-size:var(--fs-xs); font-family:var(--mono); }
+.dep-foot .meta{ color:var(--mut); font-size:var(--fs-xs); font-family:var(--sans); font-variant-numeric:tabular-nums; }
 .dep-foot a{ color:var(--dim); font-size:var(--fs-sm); display:inline-flex; align-items:center; gap:6px; }
 .dep-foot a:hover{ color:var(--ink); }
 .dep-foot a svg{ width:15px; height:15px; }
@@ -216,7 +216,7 @@ body.menu-open .mobile-menu{ display:flex; }
 .fare-for{ color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); min-width:0; }
 .fare-amt{ font-weight:600; font-size:var(--fs-2xl); color:var(--ink); text-align:right;
   font-variant-numeric:tabular-nums; letter-spacing:-1px; }
-.fare-amt small{ font-family:var(--mono); font-size:var(--fs-xs); font-weight:400; color:var(--mut); letter-spacing:0; margin-left:2px; }
+.fare-amt small{ font-family:var(--sans); font-size:var(--fs-xs); font-weight:400; color:var(--mut); letter-spacing:0; margin-left:2px; }
 .fare-cta{ justify-content:center; }
 
 /* ===== app band ===== */
