@@ -160,15 +160,15 @@ body.menu-open .mobile-menu{ display:flex; }
 
 /* ===== hero ===== */
 .hero{ padding:var(--s24) 0 var(--s20); }
-.hero-copy{ max-width:720px; }
-.hero-board{ width:100%; max-width:720px; margin-top:var(--s14); }
+.hero-grid{ display:grid; grid-template-columns:1fr 396px; gap:var(--s16); align-items:center; }
 .hero h1{ font-family:var(--sans); font-weight:600; font-size:var(--fs-5xl); line-height:var(--lh-5xl);
   letter-spacing:-2px; color:var(--ink); margin-top:var(--s5); }
-.hero .sub{ color:var(--dim); font-size:var(--fs-xl); line-height:var(--lh-xl); max-width:600px; margin-top:var(--s6); }
+.hero .sub{ color:var(--dim); font-size:var(--fs-xl); line-height:var(--lh-xl); max-width:520px; margin-top:var(--s6); }
 .hero .cta-row{ display:flex; align-items:center; gap:var(--s3); margin-top:var(--s10); flex-wrap:wrap; }
 
-/* ===== departures board ===== */
+/* ===== departures card (hero product element + section) ===== */
 .card{ border-radius:var(--r3); overflow:hidden; }
+.hero .card{ background:linear-gradient(90deg, rgba(11,12,17,.46) 0%, rgba(11,12,17,.6) 36%, rgba(10,11,16,.88) 94%); }
 .dep-top{ display:flex; align-items:center; gap:var(--s3); padding:var(--s4) var(--s5);
   border-bottom:1px solid var(--hair); }
 .dep-top .station{ display:flex; align-items:center; gap:var(--s2); color:var(--ink); font-weight:500; font-size:var(--fs-md); }
@@ -278,6 +278,8 @@ body.menu-open .mobile-menu{ display:flex; }
 /* ===== responsive (integer px sizes per breakpoint) ===== */
 @media (max-width:1024px){
   :root{ --fs-5xl:48px; --lh-5xl:52px; --fs-4xl:40px; --lh-4xl:48px; --fs-3xl:30px; --lh-3xl:38px; }
+  .hero-grid{ grid-template-columns:1fr; gap:var(--s12); }
+  .hero .sub{ max-width:600px; }
   .app{ grid-template-columns:1fr; gap:var(--s8); }
   .app .qr{ display:none; }
 }
@@ -297,6 +299,7 @@ body.menu-open .mobile-menu{ display:flex; }
 }
 @media (max-width:480px){
   :root{ --fs-5xl:34px; --lh-5xl:40px; }
+  .hero-grid{ gap:var(--s10); }
   .foot-bottom{ flex-direction:column; align-items:flex-start; }
 }
 @media (prefers-reduced-motion:reduce){
@@ -328,7 +331,7 @@ body.menu-open .mobile-menu{ display:flex; }
         <span class="name">Linea</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#board-live">Live times</a>
+        <a href="#departures">Live times</a>
         <a href="#features">Features</a>
         <a href="#fares">Fares</a>
         <a href="#app">App</a>
@@ -343,7 +346,7 @@ body.menu-open .mobile-menu{ display:flex; }
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#board-live">Live times</a>
+    <a href="#departures">Live times</a>
     <a href="#features">Features</a>
     <a href="#fares">Fares</a>
     <a href="#app">App</a>
@@ -355,28 +358,32 @@ body.menu-open .mobile-menu{ display:flex; }
 <!-- hero -->
 <section class="hero">
   <div class="wrap">
-    <div class="hero-copy">
-      <h1>Always know your next train.</h1>
-      <p class="sub">Live times the second they change, alerts before the board flips, and a seat booked in three taps, without the clutter or the booking fees.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#fares">Start a journey</a>
-        <a class="btn btn-ghost" href="#features">How it works</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Always know your next train.</h1>
+        <p class="sub">Live times the second they change, alerts before the board flips, and a seat booked in three taps, without the clutter or the booking fees.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#fares">Start a journey</a>
+          <a class="btn btn-ghost" href="#departures">See the live board</a>
+        </div>
       </div>
-    </div>
 
-    <!-- the live board, front and centre -->
-    <div class="card reveal hero-board" id="board-live" aria-label="Live departures from Central">
-      <div class="dep-top">
-        <span class="station">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          Central Station
-        </span>
-        <span class="live"><span class="pulse" aria-hidden="true"></span> Live</span>
-      </div>
-      <div id="board-full"></div>
-      <div class="dep-foot">
-        <span class="meta">Source: National rail feed</span>
-        <span class="meta">Updated <span id="asof">--:--</span></span>
+      <!-- product element: live departures card -->
+      <div class="card reveal" aria-label="Live departures from Central">
+        <div class="dep-top">
+          <span class="station">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Central
+          </span>
+          <span class="live"><span class="pulse" aria-hidden="true"></span> Live</span>
+        </div>
+        <div id="board"></div>
+        <div class="dep-foot">
+          <span class="meta">Updated <span id="asof">--:--</span></span>
+          <a href="#departures">All departures
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -409,6 +416,32 @@ body.menu-open .mobile-menu{ display:flex; }
           <span class="cap-t">Disruption, before the platform</span>
           <span class="cap-d">If your line changes you'll know first, and it stays silent until that actually happens.</span>
         </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- live departures section -->
+<section class="section" id="departures">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2">The board, in full.</h2>
+      <p class="lead">Every departure from Central: tabular times, platforms, and status read in a glance.</p>
+    </div>
+    <div class="card reveal">
+      <div class="dep-top">
+        <span class="station">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Central Station
+        </span>
+        <span class="live"><span class="pulse" aria-hidden="true"></span> Live</span>
+      </div>
+      <div id="board-full"></div>
+      <div class="dep-foot">
+        <span class="meta">Source: National rail feed</span>
+        <span class="meta">Updated <span id="asof2">--:--</span></span>
       </div>
     </div>
   </div>
@@ -490,7 +523,7 @@ body.menu-open .mobile-menu{ display:flex; }
         <p>Live train times and clean tickets, on one quiet board.</p>
       </div>
       <nav class="foot-links" aria-label="Footer">
-        <a href="#board-live">Live times</a>
+        <a href="#departures">Live times</a>
         <a href="#features">Features</a>
         <a href="#fares">Fares</a>
         <a href="#app">App</a>
@@ -693,6 +726,7 @@ body.menu-open .mobile-menu{ display:flex; }
         el.appendChild(row);
       });
     }
+    render('board', 4);
     render('board-full', 6);
   })();
 
