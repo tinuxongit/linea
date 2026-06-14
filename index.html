@@ -41,7 +41,7 @@
   --fs-2xl:26px; --lh-2xl:34px;
   --fs-3xl:34px; --lh-3xl:42px;
   --fs-4xl:46px; --lh-4xl:54px;
-  --fs-5xl:60px; --lh-5xl:64px;
+  --fs-5xl:52px; --lh-5xl:56px;
 
   /* minimal cool palette */
   --bg:        #0a0a0d;
@@ -159,7 +159,8 @@ main{ position:relative; z-index:2; }
 body.menu-open .mobile-menu{ display:flex; }
 
 /* ===== hero ===== */
-.hero{ padding:var(--s24) 0 var(--s20); }
+.hero{ padding:var(--s14) 0 var(--s14); }
+#features{ padding-top:var(--s10); }
 .hero-grid{ display:grid; grid-template-columns:1fr 396px; gap:var(--s16); align-items:center; }
 .hero h1{ font-family:var(--sans); font-weight:600; font-size:var(--fs-5xl); line-height:var(--lh-5xl);
   letter-spacing:-2px; color:var(--ink); margin-top:var(--s5); }
@@ -206,14 +207,13 @@ body.menu-open .mobile-menu{ display:flex; }
 
 /* ===== capability board ===== */
 .caps{ overflow:hidden; }
-.cap{ display:grid; grid-template-columns:72px minmax(0,1fr); gap:var(--s5); align-items:center;
-  padding:var(--s6); border-bottom:1px solid var(--hair); transition:background .15s; }
+.cap{ display:grid; grid-template-columns:64px max-content minmax(0,1fr); gap:var(--s6); align-items:baseline;
+  padding:var(--s5) var(--s6); border-bottom:1px solid var(--hair); transition:background .15s; }
 .cap:last-child{ border-bottom:none; }
 .cap:hover{ background:var(--surface); }
 .cap-tag{ font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:2px; color:var(--mut); }
-.cap-body{ min-width:0; }
-.cap-t{ display:block; color:var(--ink); font-weight:600; font-size:var(--fs-lg); }
-.cap-d{ display:block; color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); margin-top:var(--s2); }
+.cap-t{ color:var(--ink); font-weight:600; font-size:var(--fs-lg); white-space:nowrap; }
+.cap-d{ color:var(--dim); font-size:var(--fs-md); line-height:var(--lh-md); min-width:0; }
 
 /* ===== fare table ===== */
 .fare-table{ overflow:hidden; }
@@ -288,7 +288,10 @@ body.menu-open .mobile-menu{ display:flex; }
   .nav{ display:none; } .header .actions{ display:none; } .menu-btn{ display:flex; }
   .section{ padding:var(--s16) 0; }
   .hero{ padding:var(--s16) 0 var(--s14); }
-  .cap{ grid-template-columns:auto minmax(0,1fr); gap:var(--s3) var(--s4); }
+  .cap{ grid-template-columns:auto minmax(0,1fr); gap:var(--s2) var(--s4); align-items:baseline; }
+  .cap-tag{ grid-column:1; grid-row:1; }
+  .cap-t{ grid-column:2; grid-row:1; white-space:normal; }
+  .cap-d{ grid-column:2; grid-row:2; }
   .fare-row{ grid-template-columns:1fr auto; gap:var(--s3) var(--s4); }
   .fare-class{ grid-column:1; grid-row:1; }
   .fare-amt{ grid-column:2; grid-row:1; }
@@ -395,24 +398,18 @@ body.menu-open .mobile-menu{ display:flex; }
     <div class="caps card reveal">
       <div class="cap">
         <span class="cap-tag">LIVE</span>
-        <span class="cap-body">
-          <span class="cap-t">Live to the second</span>
-          <span class="cap-d">Departures, delays and platform changes, straight off the network the moment they happen.</span>
-        </span>
+        <span class="cap-t">Live to the second</span>
+        <span class="cap-d">Departures, delays and platform changes, straight off the network the moment they happen.</span>
       </div>
       <div class="cap">
         <span class="cap-tag">BOOK</span>
-        <span class="cap-body">
-          <span class="cap-t">A seat in three taps</span>
-          <span class="cap-d">One clean fare, reserved, ticket in your wallet. No upsells, no booking fees.</span>
-        </span>
+        <span class="cap-t">A seat in three taps</span>
+        <span class="cap-d">One clean fare, reserved, ticket in your wallet. No upsells, no booking fees.</span>
       </div>
       <div class="cap">
         <span class="cap-tag">ALERT</span>
-        <span class="cap-body">
-          <span class="cap-t">Disruption, before the platform</span>
-          <span class="cap-d">If your line changes you'll know first, and it stays silent until that actually happens.</span>
-        </span>
+        <span class="cap-t">Disruption, before the platform</span>
+        <span class="cap-d">If your line changes you'll know first, and it stays silent until that actually happens.</span>
       </div>
     </div>
   </div>
